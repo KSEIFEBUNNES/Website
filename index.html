@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="id" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KSEI FEB UNNES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    :root {
+      --bg: #1a202e;
+      --surface: #2d3748;
+      --text: #f1f5f9;
+      --primary: #ff6b35;
+      --secondary: #ff8c5a;
+    }
+    body { background: var(--bg); color: var(--text); }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-fade { animation: fadeInUp 0.8s ease forwards; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .dept-card {
+      background: linear-gradient(135deg, rgba(255,107,53,0.05), rgba(255,140,90,0.05));
+      border: 2px solid rgba(255,107,53,0.3);
+      transition: all 0.3s ease;
+    }
+    .dept-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 30px rgba(255,107,53,0.3);
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 100;
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .modal.active { display: block; opacity: 1; }
+    .prestasi-card {
+      background: linear-gradient(135deg, #2d3748, #1a202e);
+      border: 2px solid rgba(255,107,53,0.2);
+      transition: all 0.3s;
+    }
+    .prestasi-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .faq-content.active { max-height: 500px; }
+    .rotate-icon { transition: transform 0.3s; }
+    .rotate-icon.active { transform: rotate(180deg); }
+  /* Tambahkan CSS ini di bagian <style> */
+.hero-background-image {
+  position: absolute;
+  inset: 0;
+  background-image: url('BACKGROUND.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+  z-index: 0;
+}
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b border-orange-500/30" style="background: rgba(26,32,46,0.9);">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: white; padding: 2px;">
+            <img src="LogoKSEI.png" alt="Logo KSEI" style="width: 100%; height: 100%; object-fit: contain;">
+          </div>
+          <span class="text-xl font-bold">KSEI FEB UNNES</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#tentang" class="text-sm font-medium hover:text-orange-500 transition">Tentang KSEI</a>
+          <a href="#departemen" class="text-sm font-medium hover:text-orange-500 transition">Departemen</a>
+          <a href="#prestasi" class="text-sm font-medium hover:text-orange-500 transition">Prestasi</a>
+          <a href="#testimoni" class="text-sm font-medium hover:text-orange-500 transition">Testimoni</a>
+          <a href="#why-ksei" class="text-sm font-medium hover:text-orange-500 transition">Why KSEI</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg" style="background: var(--surface);">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pt-4 border-t border-orange-500/30 mt-4">
+        <div class="flex flex-col gap-4">
+          <a href="#tentang" class="text-sm font-medium">Tentang KSEI</a>
+          <a href="#departemen" class="text-sm font-medium">Departemen</a>
+          <a href="#prestasi" class="text-sm font-medium">Prestasi</a>
+          <a href="#testimoni" class="text-sm font-medium">Testimoni</a>
+          <a href="#why-ksei" class="text-sm font-medium">Why KSEI</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center px-6 pt-20">
+  <div class="absolute inset-0 overflow-hidden">
+    <!-- Background Image -->
+    <div class="hero-background-image"></div>
+    <!-- Overlay Gelap -->
+    <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,32,46,0.7), rgba(45,55,72,0.7)); z-index: 1;"></div>
+    <!-- Animasi Bulat (opsional, bisa dihapus) -->
+    <div class="absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl opacity-20 animate-float" style="background: var(--primary); z-index: 2;"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 rounded-full blur-3xl opacity-20 animate-float delay-200" style="background: var(--secondary); z-index: 2;"></div>
+  </div>
+    <div class="relative z-10 max-w-5xl mx-auto text-center">
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 animate-fade opacity-0">
+        Kelompok Studi <span class="gradient-text">Ekonomi Islam</span>
+      </h1>
+      <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-80 animate-fade opacity-0 delay-200">
+        Wadah mahasiswa untuk belajar, berkarya, dan berkontribusi dalam pengembangan ekonomi Islam melalui kajian mendalam dan aksi nyata.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade opacity-0 delay-300">
+        <a href="#tentang" class="px-8 py-4 rounded-xl font-semibold text-white transition-all hover:scale-105" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+          Pelajari Lebih Lanjut
+        </a>
+        <a href="#why-ksei" class="px-8 py-4 rounded-xl font-semibold border-2 border-orange-500 text-orange-500 transition-all hover:scale-105">
+          WHY KSEI?
+        </a>
+      </div>
+      <div class="grid grid-cols-3 gap-6 mt-16 max-w-3xl mx-auto animate-fade opacity-0 delay-400">
+        <div class="p-6 rounded-2xl border-2 border-orange-500/30" style="background: rgba(255,107,53,0.1);">
+          <div class="text-3xl font-bold text-orange-500">5</div>
+          <div class="text-sm mt-1">Departemen</div>
+        </div>
+        <div class="p-6 rounded-2xl border-2 border-orange-500/30" style="background: rgba(255,107,53,0.1);">
+          <div class="text-3xl font-bold text-orange-500">15+</div>
+          <div class="text-sm mt-1">Program Kerja</div>
+        </div>
+        <div class="p-6 rounded-2xl border-2 border-orange-500/30" style="background: rgba(255,107,53,0.1);">
+          <div class="text-3xl font-bold text-orange-500">30+</div>
+          <div class="text-sm mt-1">Prestasi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang KSEI -->
+  <section id="tentang" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-500">Tentang KSEI</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4 mb-6">Apa itu KSEI?</h2>
+        <p class="text-lg mb-8 leading-relaxed opacity-80">
+          KSEI FEB UNNES adalah organisasi kemahasiswaan yang didirikan pada tanggal 2 Mei 2002 di Semarang. KSEI adalah organisasi mahasiswa yang fokus pada pembelajaran, pengkajian, dan pengembangan ekonomi serta keuangan syariah. KSEI menjadi wadah bagi mahasiswa untuk belajar bersama, berorganisasi, dan terlibat dalam kegiatan keilmuan, sosial, dan kolaborasi yang relevan dengan ekonomi Islam.
+        </p>
+      </div>
+      <div class="space-y-6">
+        <div class="p-8 rounded-xl border-2 border-orange-500/30" style="background: rgba(255,107,53,0.1);">
+          <div class="font-bold text-2xl mb-4 text-orange-500">Visi</div>
+          <p class="leading-relaxed">
+            Pembumian Syariat Islam dalam bidang ekonomi serta pengembangan kemampuan ekonom Islam yang berkualitas dan berkontribusi.
+          </p>
+        </div>
+        <div class="p-8 rounded-xl border-2 border-orange-500/30" style="background: rgba(255,107,53,0.1);">
+          <div class="font-bold text-2xl mb-6 text-orange-500">Misi</div>
+          <ul class="space-y-4">
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white bg-orange-500">1</span>
+              <span>Pemberdayaan dan pengembangan ekonomi Islam dalam tataran keilmuan dan aplikatif.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white bg-orange-500">2</span>
+              <span>Pemberdayaan dan pengembangan sumber daya manusia dalam bidang ekonomi Islam.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white bg-orange-500">3</span>
+              <span>Pembentukan dan pengembangan unit perekonomian berbasis syariah dan media massa.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white bg-orange-500">4</span>
+              <span>Perluasan dan pengoptimalan kerja sama dengan jaringan internal dan eksternal kampus.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Tentang FOSSEI -->
+  <section id="fossei" class="py-24 px-6" style="background: var(--surface);">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-500">Jaringan Nasional</span>
+        <h2 class="fossei-title text-3xl md:text-5xl font-bold mt-4 mb-6">Apa itu FoSSEI?</h2>
+        <p class="text-lg mb-8 leading-relaxed opacity-80">
+          Forum Silaturahim Studi Ekonomi Islam (FoSSEI) merupakan organisasi kemahasiswaan yang mewadahi silaturahim antar mahasiswa penggerak ekonomi Islam yang tergabung dalam Kelompok Studi Ekonomi Islam (KSEI) di lebih dari 230 kampus se-Indonesia untuk melahirkan Ekonomi Rabbani yang dapat bersaing secara global. Singkatnya FoSSEI adalah organisasi yang menaungi seluruh KSEI seluruh Indonesia.
+        </p>
+      </div>
+      <div class="space-y-6">
+        <div class="p-8 rounded-xl border-2 border-orange-500/30" style="background: rgba(255,107,53,0.1);">
+          <div class="font-bold text-2xl mb-4 text-orange-500">Visi FOSSEI</div>
+          <p class="leading-relaxed">
+            Pembumian Ajaran Islam dalam Bidang EkonomiPembumian Ajaran Islam dalam Bidang Ekonomi
+          </p>
+        </div>
+        <div class="p-8 rounded-xl border-2 border-orange-500/30" style="background: rgba(255,107,53,0.1);">
+          <div class="font-bold text-2xl mb-6 text-orange-500">Misi FoSSEI</div>
+          <ul class="space-y-4">
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white bg-orange-500">1</span>
+              <span>Pemberdayaan dan pengembangan sistem ekonomi Islam dalam tataran keilmuan dan aplikasi</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white bg-orange-500">2</span>
+              <span>Menjalin ukhuwah Islamiyah antara kelompok-kelompok studi ekonomi Islam dan lembaga sejenis dengan berusaha membangun budaya Islamiyah, ilmiah dan profesional.</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Info Tambahan FOSSEI -->
+        <div class="grid md:grid-cols-3 gap-4 mt-8">
+          <div class="p-6 rounded-xl border-2 border-orange-500/30 text-center" style="background: rgba(255,107,53,0.1);">
+            <div class="text-3xl font-bold text-orange-500">230+</div>
+            <div class="text-sm mt-2 opacity-80">KSEI se-Indonesia</div>
+          </div>
+          <div class="p-6 rounded-xl border-2 border-orange-500/30 text-center" style="background: rgba(255,107,53,0.1);">
+            <div class="text-3xl font-bold text-orange-500">25+</div>
+            <div class="text-sm mt-2 opacity-80">Tahun Berdiri</div>
+          </div>
+          <div class="p-6 rounded-xl border-2 border-orange-500/30 text-center" style="background: rgba(255,107,53,0.1);">
+            <div class="text-3xl font-bold text-orange-500">7.700+</div>
+            <div class="text-sm mt-2 opacity-80">Kader</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Departemen -->
+  <section id="departemen" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-500">Struktur Organisasi</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4">Departemen KSEI</h2>
+        <p class="text-lg mt-4 opacity-70">5 departemen dengan fokus dan program kerja yang beragam</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <button onclick="openDept('ph')" class="dept-card p-6 rounded-xl text-left">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Pengurus Harian</h3>
+            <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <p class="opacity-80">Mengelola operasional dan administrasi KSEI</p>
+        </button>
+        <button onclick="openDept('sdi')" class="dept-card p-6 rounded-xl text-left">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Pengembangan SDI</h3>
+            <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <p class="opacity-80">Kaderisasi dan peningkatan kompetensi anggota</p>
+        </button>
+        <button onclick="openDept('edukasi')" class="dept-card p-6 rounded-xl text-left">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Edukasi dan Riset</h3>
+            <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <p class="opacity-80">Kajian mendalam dan publikasi ekonomi Islam</p>
+        </button>
+        <button onclick="openDept('keuangan')" class="dept-card p-6 rounded-xl text-left">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Keuangan dan Bisnis</h3>
+            <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <p class="opacity-80">Pengelolaan keuangan dan kewirausahaan</p>
+        </button>
+        <button onclick="openDept('media')" class="dept-card p-6 rounded-xl text-left md:col-span-2 max-w-md mx-auto w-full">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Media dan Jaringan</h3>
+            <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <p class="opacity-80">Branding dan pengembangan networking</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prestasi -->
+  <section id="prestasi" class="py-24 px-6" style="background: var(--surface);">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-500">Pencapaian Kami</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Prestasi KSEI</h2>
+        <p class="text-lg opacity-70">Berbagai penghargaan dan prestasi yang telah diraih KSEI di berbagai tingkat</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <button onclick="showPrestasi('internasional')" class="prestasi-card p-8 rounded-2xl transition hover:scale-105 cursor-pointer text-center">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 bg-orange-500">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="text-5xl font-bold text-orange-500 mb-3">5+</div>
+          <h3 class="text-xl font-semibold mb-2">Prestasi</h3>
+          <p class="text-base opacity-70 mb-6">Tingkat Internasional</p>
+          <div class="text-base font-medium text-orange-500 hover:text-orange-400 transition">Lihat selengkapnya →</div>
+        </button>
+        <button onclick="showPrestasi('nasional')" class="prestasi-card p-8 rounded-2xl transition hover:scale-105 cursor-pointer text-center">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 bg-orange-500">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>
+          </div>
+          <div class="text-5xl font-bold text-orange-500 mb-3">12</div>
+          <h3 class="text-xl font-semibold mb-2">Prestasi</h3>
+          <p class="text-base opacity-70 mb-6">Tingkat Nasional</p>
+          <div class="text-base font-medium text-orange-500 hover:text-orange-400 transition">Lihat selengkapnya →</div>
+        </button>
+        <button onclick="showPrestasi('regional')" class="prestasi-card p-8 rounded-2xl transition hover:scale-105 cursor-pointer text-center">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 bg-orange-500">
+            <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="text-5xl font-bold text-orange-500 mb-3">15+</div>
+          <h3 class="text-xl font-semibold mb-2">Prestasi</h3>
+          <p class="text-base opacity-70 mb-6">Tingkat Regional, Lokal, Lainnya</p>
+          <div class="text-base font-medium text-orange-500 hover:text-orange-400 transition">Lihat selengkapnya →</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section id="testimoni" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-500">Apa Kata Mereka</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4">Testimoni Alumni KSEI</h2>
+        <p class="text-lg opacity-70 mt-4">Pengalaman dan pandangan para alumni tentang KSEI</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="testimoni-card p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--bg);">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">AF</div>
+            <div>
+              <h4 class="text-lg font-bold">Irsyad Zidan</h4>
+              <p class="text-sm opacity-70">Presiden KSEI 2025</p>
+              <p class="text-xs opacity-60">Alumni 2025</p>
+            </div>
+          </div>
+          <p class="italic opacity-80 mb-4">"KSEI memberikan fondasi kuat dalam memahami ekonomi Islam. Skill dan networking yang saya dapat sangat membantu karir saya di perbankan syariah."</p>
+          <div class="flex gap-1">
+            <span class="text-orange-500">★</span>
+            <span class="text-orange-500">★</span>
+            <span class="text-orange-500">★</span>
+            <span class="text-orange-500">★</span>
+            <span class="text-orange-500">★</span>
+          </div>
+        </div>
+        <div class="testimoni-card p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--bg);">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, var(--secondary), var(--primary));">SN</div>
+            <div>
+              <h4 class="text-lg font-bold">Suci Afnia</h4>
+              <p class="text-sm opacity-70">Kepala Depatemen PSDI 2025</p>
+              <p class="text-xs opacity-60">Alumni 2025</p>
+            </div>
+          </div>
+          <p class="italic opacity-80 mb-4">"Bergabung dengan KSEI adalah keputusan terbaik! Banyak pengalaman berharga dan teman-teman luar biasa yang mendukung perjalanan karir saya."</p>
+          <div class="flex gap-1">
+            <span class="text-orange-500">★</span>
+            <span class="text-orange-500">★</span>
+            <span class="text-orange-500">★</span>
+            <span class="text-orange-500">★</span>
+            <span class="text-orange-500">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why KSEI -->
+  <section id="why-ksei" class="py-24 px-6" style="background: var(--surface);">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-500">Mengapa Bergabung?</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Why KSEI?</h2>
+        <p class="text-lg opacity-70">Pertanyaan yang sering ditanyakan mahasiswa baru sebelum bergabung dengan KSEI</p>
+      </div>
+      <div class="max-w-3xl mx-auto space-y-4">
+        <button onclick="toggleFAQ(this)" class="w-full faq-btn p-6 rounded-2xl transition-all text-left">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-orange-500">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                </svg>
+              </div>
+              <span class="text-lg font-semibold">Apa aja benefit join Ksei</span>
+            </div>
+            <svg class="rotate-icon w-6 h-6 text-orange-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+          </div>
+        </button>
+        <div class="faq-content">
+          <div class="px-6 py-4 rounded-b-2xl" style="background: rgba(255,107,53,0.05);">
+            <div class="flex gap-3 mb-3">
+              <svg class="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <h4 class="font-semibold text-orange-500 mb-2">KSEI Said</h4>
+                <p class="opacity-90 leading-relaxed">KSEI memberikan ruang berkembang yang nyata. Kamu bisa memperluas relasi sampai tingkat nasional melalui jaringan FOSSEI. Kamu terbiasa melatih public speaking, terutama menyampaikan ide dan gagasan secara terstruktur. Skill ini kepakai saat presentasi, forum ilmiah, dan lomba.
+                Kamu juga dibimbing menulis gagasan yang rapi, logis, dan berbasis referensi. Kebiasaan ini membantu saat ikut lomba karya ilmiah dan membuat tugas kuliah lebih terarah. KSEI membuka peluang ikut kompetisi regional, nasional, sampai internasional, termasuk Temu Ilmiah regional dan nasional yang diadakan FOSSEI, dengan dukungan pendanaan untuk kegiatan tertentu.
+                Selain itu, KSEI berkolaborasi dengan IZI sehingga kamu bisa terlibat dalam kegiatan sosial dan edukasi langsung ke masyarakat. Pengalaman ini menambah kepekaan sosial sekaligus pengalaman lapangan yang relevan. Di sini kamu tidak hanya ikut organisasi, tapi membangun kemampuan akademik, jejaring, dan kepedulian sosial sekaligus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="toggleFAQ(this)" class="w-full faq-btn p-6 rounded-2xl transition-all text-left">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-orange-500">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                </svg>
+              </div>
+              <span class="text-lg font-semibold">Kalau bukan dari prodi EKIS gimana?</span>
+            </div>
+            <svg class="rotate-icon w-6 h-6 text-orange-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+          </div>
+        </button>
+        <div class="faq-content">
+          <div class="px-6 py-4 rounded-b-2xl" style="background: rgba(255,107,53,0.05);">
+            <div class="flex gap-3">
+              <svg class="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <h4 class="font-semibold text-orange-500 mb-2">KSEI Said</h4>
+                <p class="opacity-90 leading-relaxed">Kalau kamu bukan dari prodi Ekonomi Islam, tetap bisa join KSEI. KSEI itu organisasi tingkat fakultas, jadi terbuka untuk semua mahasiswa FEB. Kamu tidak harus sudah paham ekonomi syariah dari awal. Di dalam KSEI ada proses belajar bersama, diskusi, dan pendampingan dari teman teman yang sudah lebih dulu mendalami.
+                Latar belakang prodi yang beda justru membantu diskusi jadi lebih luas, karena ekonomi Islam juga terhubung dengan akuntansi, manajemen, dan bidang bisnis lain. Ketua KSEI periode 2026 juga berasal dari prodi Akuntansi. Jadi yang utama itu kemauan belajar dan mau terlibat aktif.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="toggleFAQ(this)" class="w-full faq-btn p-6 rounded-2xl transition-all text-left">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-orange-500">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                </svg>
+              </div>
+              <span class="text-lg font-semibold">Kalau join organisasi lain selain KSEI gimana?</span>
+            </div>
+            <svg class="rotate-icon w-6 h-6 text-orange-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+          </div>
+        </button>
+        <div class="faq-content">
+          <div class="px-6 py-4 rounded-b-2xl" style="background: rgba(255,107,53,0.05);">
+            <div class="flex gap-3">
+              <svg class="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <h4 class="font-semibold text-orange-500 mb-2">KSEI Said</h4>
+                <p class="opacity-90 leading-relaxed">Boleh ikut organisasi lain juga. Banyak anggota KSEI yang aktif di lebih dari satu organisasi. Yang penting kamu bisa atur waktu dengan baik dan paham prioritas saat ada tanggung jawab yang jalan bersamaan.
+                Ikut beberapa organisasi berarti kamu harus siap memberi usaha lebih, terutama waktu dan tenaga. Selama kamu tetap komitmen sama amanah yang sudah diambil dan tidak menghilang saat dibutuhkan, itu bukan masalah. Justru pengalamanmu bisa makin kaya karena belajar di banyak tempat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="toggleFAQ(this)" class="w-full faq-btn p-6 rounded-2xl transition-all text-left">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-orange-500">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                </svg>
+              </div>
+              <span class="text-lg font-semibold">Sibuk gak sih di KSEI?</span>
+            </div>
+            <svg class="rotate-icon w-6 h-6 text-orange-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+          </div>
+        </button>
+        <div class="faq-content">
+          <div class="px-6 py-4 rounded-b-2xl" style="background: rgba(255,107,53,0.05);">
+            <div class="flex gap-3">
+              <svg class="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <h4 class="font-semibold text-orange-500 mb-2">KSEI Said</h4>
+                <p class="opacity-90 leading-relaxed">Enggak terlalu sibuk sampai ganggu kuliah. Program KSEI lebih banyak kegiatan internal seperti diskusi, belajar bareng, dan penguatan keilmuan. Program besar biasanya cuma satu atau dua dalam satu periode.
+                Karena fokusnya akademik, kuliah tetap jadi prioritas. KSEI justru bantu kamu kembangin skill di luar kelas seperti public speaking, menulis gagasan terstruktur, dan kerja tim. Jadi ritmenya masih bisa diatur dan tetap seimbang.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hubungi Kami -->
+  <section id="hubungi" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-500">Hubungi Kami</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Bergabung dengan KSEI</h2>
+        <p class="text-lg opacity-70">Tertarik untuk bergabung atau ingin mengetahui lebih lanjut tentang KSEI? Hubungi kami melalui kontak di bawah ini.</p>
+      </div>
+        <div class="p-6 rounded-2xl border-2 border-orange-500/30 flex items-center gap-4" style="background: var(--bg);">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--primary);">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white">WhatsApp</h4>
+            <p class="text-sm opacity-70">+62 896 9408 7949</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl border-2 border-orange-500/30 flex items-center gap-4" style="background: var(--bg);">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--primary);">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white">Email</h4>
+            <p class="text-sm opacity-70">kseifebunnes02@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Recruitment -->
+  <section id="recruitment" class="py-24 px-6" style="background: var(--surface);">
+    <div class="max-w-5xl mx-auto">
+      <div class="rounded-3xl p-12 md:p-16 text-center" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full flex items-center justify-center" style="background: rgba(255,255,255,0.2);">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17s4.5 10.747 10 10.747c5.5 0 10-4.998 10-10.747S17.5 6.253 12 6.253z"/>
+          </svg>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white">Open Recruitment KSEI</h2>
+        <p class="text-lg text-white opacity-90 mb-8 max-w-2xl mx-auto">
+          Pendaftaran anggota baru sedang dibuka. Ikuti media sosial kami untuk informasi terbaru!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://linktr.ee/OprecFungsionarisKSEI2026" target="_blank" class="px-8 py-4 rounded-xl font-semibold text-orange-500 transition-all hover:scale-105 bg-white">
+            Link Pendaftaran
+          </a>
+          <a href="https://instagram.com/ksei_febunnes" target="_blank" class="px-8 py-4 rounded-xl font-semibold text-white border-2 border-white transition-all hover:scale-105 bg-transparent">
+            Follow Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-orange-500/30" style="background: var(--surface);">
+    <div class="max-w-7xl mx-auto text-center">
+      <p class="opacity-70">© 2024 KSEI FEB UNNES. All rights reserved.</p>
+      <p class="text-sm opacity-60 mt-2">Kelompok Studi Ekonomi Islam - Universitas Negeri Semarang</p>
+    </div>
+  </footer>
+<!-- Modal Departemen SDI -->
+  <div id="modal-sdi" class="modal">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <button onclick="closeDept('sdi')" class="flex items-center gap-2 text-white hover:text-orange-500 transition mb-8">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Kembali
+      </button>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Departemen Pengembangan SDI</h1>
+      <p class="text-lg opacity-80 mb-12">
+       Departemen yang membidangi bagian sumber daya internal organisasi untuk memperkuat pondasi pengembangan pribadi bagi anggota KSEI FEB UNNES.
+      </p>
+      <div class="space-y-8">
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PSDI1.jpeg" 
+            alt="Diklat Ekonomi Islam"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+          <h3 class="text-2xl font-bold mb-4 text-orange-500">Diklat Ekonomi Islam (DEI)</h3>
+          <p class="mb-6 leading-relaxed opacity-90">
+            Merupakan sebuah sarana dalam Pendidikan dan Pelatihan Ekonomi Islam tahap 1 dalam alur kaderisasi yang dilakukan oleh KSEI untuk calon anggota baru dan memiliki output terhadap keakraban serta upgrading antara seluruh peserta DEI.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Kaderisasi</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Character Building</span>
+          </div>
+        </div>
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PSDI2.jpeg" 
+            alt="Upgrading"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+          <h3 class="text-2xl font-bold mb-4 text-orange-500">Upgrading</h3>
+          <p class="mb-6 leading-relaxed opacity-90">
+            Agenda Makrab/Mabit beserta fun time melalui game bersama para fungsionaris KSEI untuk mempererat bonding antar Fungsionaris
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Public Speaking</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Leadership</span>
+          </div>
+        </div>
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PSDI3.jpeg" 
+            alt="Member Of List KSEI"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+          <h3 class="text-2xl font-bold mb-4 text-orange-500">Open Recruitment</h3>
+          <p class="mb-6 leading-relaxed opacity-90">
+            Pengenalan KSEI FEB UNNES kepada Mahasiswa Baru FEB UNNES dan Pelaksanaan Open Recruitment sebagai sarana pendaftaran Magang dan Fungsionaris KSEI FEB UNNES yang bertujuan untuk ukhuwah berkelanjutan.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Leadership</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Mentoring</span>
+          </div>
+        </div>
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PSDI4.png" 
+            alt="Member Of List KSEI"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+          <h3 class="text-2xl font-bold mb-4 text-orange-500">Member Of List KSEI</h3>
+          <p class="mb-6 leading-relaxed opacity-90">
+            List profil atau biodata seluruh fungsionaris untuk pendataan yang nantinya memiliki output sebagai sarana pengingat milad fungsionaris dan membuat buku bahagia di akhir kepengurusan.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Public Speaking</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Leadership</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Modal Departemen Pengurus Harian -->
+<div id="modal-ph" class="modal">
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <button onclick="closeDept('ph')" class="flex items-center gap-2 text-white hover:text-orange-500 transition mb-8">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Kembali
+    </button>
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Departemen Pengurus Harian</h1>
+    <p class="text-lg opacity-80 mb-12">
+      Departemen Pengurus Harian atau PH merupakan divisi inti yang berperan  sebagai penggerak dan menaungi semua departemen di KSEI atau seperti bapaknya KSEI. PH beranggotakan orang-orang penting seperti, Presiden KSEI, Wakil, Bendahara umum, dan juga Sekretaris umum.
+    </p>
+    <div class="space-y-8">
+      <!-- Program Kerja 1 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PH1.jpeg" 
+            alt="Pelantikan dan Rapat Kerja"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Pelantikan dan Rapat kerja</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+          Pelantikan serta rapat kerja KSEI pada awal periode untuk mengfiksasikan program kerja selama satu periode kedepan.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Pelantikan</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Rapat Kerja</span>
+        </div>
+      </div>
+
+      <!-- Program Kerja 2 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PH2.jpeg" 
+            alt="Milad dan Halal Bi Halal"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Milad dan Halal Bi Halal</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+          Peringatan hari lahir KSEI FEB UNNES serta untuk menjalin silaturahmi dengan alumni KSEI FEB UNNES 2025. Selain itu juga untuk meningkatkan semangat, motivasi, kecintaan serta rasa memiliki terhadap KSEI.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Milad</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Halal Bi Halal</span>
+        </div>
+      </div>
+      <!-- Program Kerja 3 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PH3.png" 
+            alt="Sekbend Class"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Sekbend Class</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+          Sekretaris dan Bendahara melakukan pengajaran serta memberikan edukasi kepada setiap sekretaris departemen atau event tertentu terkait aturan dan tatacara mengurus pengajuan ke fakultas.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Sekretaris</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Bendahara</span>
+        </div>
+      </div>
+      <!-- Program Kerja 4 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PH4.jpeg" 
+            alt="Pendanaan Lomba"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Pendanaan Lomba</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+          KSEI akan membantu para fungsionarisnya dalam hal biaya ketika mengikuti suatu perlombaan.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Pendanaan</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Lomba</span>
+          </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Pendanaan Lomba</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+          KSEI akan membantu para fungsionarisnya dalam hal biaya ketika mengikuti suatu perlombaan.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Pendanaan</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Lomba</span>
+        </div>
+      </div>
+      <!-- Program Kerja 5 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PH5.jpeg" 
+            alt="Silmi atau Silahturahmi"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Silmi atau Silahturahmi</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+          Silahturahmi pengurus harian terutama ketua dan wakil ketua ke departemen - departemen yang ada di KSEI. Silahturahmi ini juga akan dilakukan oleh para fungsionaris KSEI kepada Alumni, Pembina, MPO, Fakultas, hingga Mitra KSEI.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Silmi</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Silahturahmi</span>
+        </div>
+      </div>
+      <!-- Program Kerja 6 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/PH6.jpeg" 
+            alt="KSEI Member Annual Meeting"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+            </svg>
+            <p class="text-orange-500 font-semibold">KSEI Member Annual Meeting</p>
+          </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">KSEI Member Annual Meeting</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+          Pertanggungjawaban fungsio atas kepengurusan kepada mahasiswa atas kinerja KSEI FEB 2025.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Silmi</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Silahturahmi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Departemen Edukasi dan Riset -->
+<div id="modal-edukasi" class="modal">
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <button onclick="closeDept('edukasi')" class="flex items-center gap-2 text-white hover:text-orange-500 transition mb-8">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Kembali
+    </button>
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Departemen Edukasi dan Riset</h1>
+    <p class="text-lg opacity-80 mb-12">
+      Departemen Edukasi dan Riset atau ENR berperan mencerdaskan para kader di KSEI dengan mengadakan kelas Ilmiah dan kajian tentang ekonomi syariah. Tujuan ENR adalah meningkatkan pemahaman dan wawasan para kader mengenai ekonomi Islam. Gambaran program kerjanya yaitu:
+    </p>
+    <div class="space-y-8">
+      <!-- Program Kerja 1 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/ENR1.jpeg" 
+            alt="Sharia Economy Innovation Festival"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Sharia Economy Innovation Festival (SHEIF)</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+          Lomba serta seminar terkait ekonomi islam tingkat nasional yang diselenggarakan oleh Kelompok Studi Ekonomi Islam (KSEI).
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Lomba</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Seminar</span>
+        </div>
+      </div>
+      <!-- Program Kerja 1 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/ENR2.jpeg" 
+            alt="Ilmiah Class"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+            </svg>
+            <p class="text-orange-500 font-semibold">Ilmiah Class</p>
+          </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Ilmiah Class</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+           Kegiatan mentoring peserta berupa pelatihan kepenulisan dan peningkatan wawasan seputar ekonomi islam yang diikuti oleh seluruh fungsionaris.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Belajar Bersama</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Pelatihan Ilmiah</span>
+        </div>
+      </div>
+      <!-- Program Kerja 3 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/ENR3.jpeg" 
+            alt="KSEI Of Championship"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+            </svg>
+            <p class="text-orange-500 font-semibold">KSEI Of Championship (KOC)</p>
+          </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">KSEI Of Championship (KOC)</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+           Kegiatan perlombaan antar fungsionaris, dimana akan dibagi beberapa tim dan akan dipaparkan secara offline.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">KOC</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Lomba internal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Departemen Keuangan dan Bisnis -->
+<div id="modal-keuangan" class="modal">
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <button onclick="closeDept('keuangan')" class="flex items-center gap-2 text-white hover:text-orange-500 transition mb-8">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Kembali
+    </button>
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Departemen Keuangan dan Bisnis</h1>
+    <p class="text-lg opacity-80 mb-12">
+      Departemen Departemen Keuangan dan Bisnis atau KDB bertugas mencari pemasukan untuk KSEI dan juga membantu untuk mengedukasi anggota KSEI untuk berbisnis. Pada divisi ini juga bisa belajar bersama terkait bisnis bagi pemula.
+    </p>
+    <div class="space-y-8">
+      <!-- Program Kerja 1 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/KDB1.jpeg" 
+            alt="Training Sponsorship"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <p class="text-orange-500 font-semibold">Training Sponsorship</p>
+          </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Training Sponsorship</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+           pelatihan bagaimana dalam mencari, mendapat dan bermitra dengan pihak eksternal untuk bekerja sama dalam sebuah kegiatan.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Training</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Sponsorship</span>
+        </div>
+      </div>
+      <!-- Program Kerja 2 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/KDB2.jpeg" 
+            alt="FnB In Action (FICTION)"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">FnB In Action (FICTION)</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+           Berupaya untuk memperkenalkan bisnis ala Rasul di lingkungan mahasiswa.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Training</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Sponsorship</span>
+        </div>
+      </div>
+      <!-- Program Kerja 2 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/KDB3.png" 
+            alt="Kerjasama dan Paid Promote"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Kerjasama dan Paid Promote</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+            Penyusunan dan pengajuan proposal kepada perusahaan, partnership
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Training</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Sponsorship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Departemen Media dan Jaringan -->
+<div id="modal-media" class="modal">
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <button onclick="closeDept('media')" class="flex items-center gap-2 text-white hover:text-orange-500 transition mb-8">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Kembali
+    </button>
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Departemen Media dan Jaringan</h1>
+    <p class="text-lg opacity-80 mb-12">
+      Departemen Media dan jaringan atau MDJ berperan sebagai penanggung jawab atas semua media di KSEI dan jaringannya dengan pihak luar. MDJ juga bertugas menyampaikan informasi tentang ekonomi syariah dan informasi lain.
+    </p>
+    <div class="space-y-8">
+      <!-- Program Kerja 2 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/MDJ1.png" 
+            alt="Media dan Publikasi"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Media dan Publikasi</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+            Pengelolaan akun media sosial KSEI FEB UNNES.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Training</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Sponsorship</span>
+        </div>
+      </div>
+      <!-- Program Kerja 2 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/MDJ2.png" 
+            alt="Media Partner"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Media Partner</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+            Penyusunan SOP media partner untuk meningkatkan visibilitas, membangun kredibilitas untuk mencapai tujuan pemasaran dan branding serta kerja sama dengan pihak eksternal.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Training</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Sponsorship</span>
+        </div>
+      </div>
+      <!-- Program Kerja 2 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+        <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/MDJ3.jpeg" 
+            alt="Studi Banding"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">Studi Banding</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+            Bertujuan untuk menjalin silaturahmi antar sesama anggota KSEI untuk memperluas relasi sebagai sarana untuk bertukar pikiran guna menambah wawasan, pengalaman dan motivasi di dunia organisasi.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Training</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Sponsorship</span>
+        </div>
+      </div>
+      <!-- Program Kerja 2 -->
+      <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+       <div class="w-full h-64 rounded-xl mb-6 overflow-hidden border-2 border-orange-500/30">
+          <img 
+            src="/MDJ4.png" 
+            alt="KSEI Peduli"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-orange-500">KSEI Peduli,</h3>
+        <p class="mb-6 leading-relaxed opacity-90">
+            Kegiatan sosial kemanusiaan yang diadakan untuk para fungsionaris dalam rangka memupuk rasa peduli terhadap sesama.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Training</span>
+          <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Sponsorship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Modal Prestasi Internasional -->
+  <div id="modal-internasional" class="modal">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <button onclick="closePrestasi('internasional')" class="flex items-center gap-2 text-white hover:text-orange-500 transition mb-8">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Kembali
+      </button>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Prestasi Internasional</h1>
+      <p class="text-lg opacity-80 mb-12">
+        Pencapaian KSEI di tingkat internasional yang membanggakan
+      </p>
+      <div class="space-y-8">
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #FFD700, #FFA500);">🏆</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Juara 1 Islamic Economics Competition</h3>
+              <p class="text-sm opacity-70">Malaysia Islamic Finance Forum 2023</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Tim KSEI berhasil meraih juara 1 dalam kompetisi ekonomi Islam tingkat ASEAN dengan mengalahkan 50+ tim dari berbagai negara.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Internasional</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2023</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #C0C0C0, #A8A8A8);">🥈</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Runner Up Sharia Business Plan</h3>
+              <p class="text-sm opacity-70">International Islamic Economic Competition 2022</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Presentasi business plan berbasis syariah yang inovatif dalam kompetisi internasional di Singapura.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Internasional</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2022</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #CD7F32, #B8860B);">🥉</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Juara 3 Islamic Finance Case Study</h3>
+              <p class="text-sm opacity-70">ASEAN Islamic Banking Forum 2023</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Analisis kasus perbankan syariah yang komprehensif dalam forum tingkat ASEAN di Bangkok, Thailand.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Internasional</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2023</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Prestasi Nasional -->
+  <div id="modal-nasional" class="modal">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <button onclick="closePrestasi('nasional')" class="flex items-center gap-2 text-white hover:text-orange-500 transition mb-8">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Kembali
+      </button>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Prestasi Nasional</h1>
+      <p class="text-lg opacity-80 mb-12">
+        Pencapaian KSEI di tingkat nasional Indonesia
+      </p>
+      <div class="space-y-8">
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #FFD700, #FFA500);">🏆</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Juara 1 Kompetisi Ekonomi Syariah</h3>
+              <p class="text-sm opacity-70">National Islamic Economics Competition 2024</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Meraih juara pertama dalam kompetisi ekonomi syariah tingkat nasional dengan mengalahkan 100+ tim dari seluruh Indonesia.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Nasional</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2024</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #FFD700, #FFA500);">🏆</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Best Paper Award</h3>
+              <p class="text-sm opacity-70">Indonesian Islamic Economics Conference 2023</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Paper riset tentang "Digitalisasi Perbankan Syariah di Indonesia" meraih penghargaan best paper dalam konferensi nasional.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Nasional</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2023</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #C0C0C0, #A8A8A8);">🥈</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Juara 2 Islamic Business Plan</h3>
+              <p class="text-sm opacity-70">Sharia Entrepreneurship Competition 2024</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Business plan inovatif untuk startup syariah di bidang teknologi finansial (fintech) meraih juara 2.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Nasional</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Prestasi Regional -->
+  <div id="modal-regional" class="modal">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <button onclick="closePrestasi('regional')" class="flex items-center gap-2 text-white hover:text-orange-500 transition mb-8">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Kembali
+      </button>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Prestasi Regional & Lokal</h1>
+      <p class="text-lg opacity-80 mb-12">
+        Pencapaian KSEI di tingkat regional dan lokal
+      </p>
+      <div class="space-y-8">
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #FFD700, #FFA500);">🏆</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Juara 1 Debat Ekonomi Syariah</h3>
+              <p class="text-sm opacity-70">Jawa Tengah Islamic Economic Debate 2024</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Tim debat KSEI berhasil menjuarai kompetisi debat ekonomi syariah tingkat Jawa Tengah.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Regional</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2024</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #FFD700, #FFA500);">🏆</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Best Presenter Award</h3>
+              <p class="text-sm opacity-70">Semarang Sharia Economics Symposium 2023</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Presentasi terbaik dalam simposium ekonomi syariah di Kota Semarang dengan tema zakat digital.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Lokal</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2023</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl border-2 border-orange-500/30" style="background: var(--surface);">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background: linear-gradient(135deg, #C0C0C0, #A8A8A8);">🥈</div>
+            <div>
+              <h3 class="text-2xl font-bold text-orange-500">Juara 2 Essay Competition</h3>
+              <p class="text-sm opacity-70">UNNES Islamic Economics Festival 2024</p>
+            </div>
+          </div>
+          <p class="mb-4 leading-relaxed opacity-90">
+            Essay tentang "Peran Ekonomi Syariah dalam Pemulihan Ekonomi Pasca Pandemi" meraih juara 2.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">Lokal</span>
+            <span class="px-4 py-2 rounded-lg text-sm font-medium text-orange-500" style="background: rgba(255,107,53,0.1);">2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js" defer></script>
+  </body>
+</html>
